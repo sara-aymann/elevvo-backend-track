@@ -4,7 +4,6 @@ import cors from 'cors';
 import userRoutes from './routes/UserRoutes';
 import authRoutes from './routes/AuthRoutes';
 import { requestLogger } from './middleware/requestLogger';
-import { createUser } from './models/User';
 
 const app = express();
 
@@ -32,7 +31,6 @@ app.get('/', (_req, res) => {
 });
 
 // Seed one test user when the server starts (for demo purposes)
-createUser('admin', 'password123', 'ADMIN');
 
 const PORT = 3000;
 app.listen(PORT, () => {
